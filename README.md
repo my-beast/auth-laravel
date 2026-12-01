@@ -75,7 +75,10 @@ MyBeastAuth::resolveUsersWith(function (Identity $who): ?User {
 - A failed sign-in goes back to `MYBEAST_AUTH_HOME` (`/`) with `session('mybeast-auth.error')`, and is reported.
 - `MyBeastAuth::users()`: `find($sub)`, `findByEmail()`, `invite($email, $name)`, `block()`, `unblock()`,
   `signOutEverywhere()`, `delete()` - the users API with the server secret, on `MYBEAST_AUTH_ENVIRONMENT`
-  (Laravel's `local` is `development`).
+  (Laravel's `local` is `development`). `find()` and `findByEmail()` answer null when Auth says nobody is there.
+  Every call throws `Illuminate\Http\Client\RequestException` when Auth refuses it, and when something else
+  answers in Auth's place (a redirect, which is never followed, or a page): only Auth's own answer is a person
+  blocked, signed out or deleted. Call a change from a queued job with retries.
 
 Nothing is fetched at boot: the discovery document and the JWKS are read on the first sign-in and cached for an hour
 (a key id not in the cached JWKS reads it again once - Auth publishes its next key before it signs).
