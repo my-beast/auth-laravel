@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.1 - unreleased
+## 0.1.1 - 2026-12-02
 
 - **The users API takes only Auth's own answer.** A redirect is never followed, and each call asks for the answer
   Auth gives it: the person, the count, the 204. An answer of something in front of Auth - a gate, a captive portal,
